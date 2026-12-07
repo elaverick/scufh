@@ -1,0 +1,33 @@
+<div id="game-container">
+  <div id="viewport-container" ref="pixiContainer"></div>
+
+  <div id="gui-container">
+    <div id="sentence-line">
+      {{ currentSentence }}
+    </div>
+
+    <div id="lower-panel">
+      <div id="verbs-grid">
+        <button 
+          v-for="verb in verbs" 
+          :key="verb.id"
+          @click="selectVerb(verb)"
+          :class="{ active: activeVerb?.id === verb.id }"
+        >
+          {{ verb.label }}
+        </button>
+      </div>
+
+      <div id="inventory-grid">
+        <div 
+          v-for="object in inventory" 
+          :key="object.id" 
+          class="inventory-item"
+          @click="selectObject(object)"
+        >
+          {{ object.name }}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
